@@ -99,6 +99,59 @@
       padding: 4rem 1.5rem;
     }
 
+    .site-nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .site-nav a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 0.5rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color var(--transition), background var(--transition);
+    }
+
+    .site-nav a:hover,
+    .site-nav a:focus-visible {
+      color: var(--accent-primary);
+      background: var(--bg-tertiary);
+    }
+
+    .site-nav a:focus-visible,
+    .project-link:focus-visible {
+      outline: 3px solid var(--accent-primary);
+      outline-offset: 3px;
+    }
+
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      background: var(--accent-primary);
+      color: #fff;
+      text-decoration: none;
+      padding: 0.65rem 1rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      transition: background var(--transition);
+    }
+
+    .project-link:hover {
+      background: var(--accent-primary-hover);
+    }
+
     /* Header */
     .header {
       margin-bottom: 4rem;
@@ -689,6 +742,12 @@
 </head>
 <body>
   <div class="container">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#lead-intelligence">Lead Intelligence</a>
+      <a href="#weather-research">Weather Research</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
     <header class="header">
       <span class="tag">Portfolio</span>
       <h1 class="title">Samuel Ajayi</h1>
@@ -698,9 +757,12 @@
     </header>
 
     <!-- PROJECT 1: LEAD INTELLIGENCE TOOL -->
-    <section class="reveal">
+    <section id="lead-intelligence" class="reveal">
       <h2>Lead Intelligence Tool</h2>
       <p class="solution">A browser-based tool that discovers local businesses with weak or missing online presence, validates findings through real-time technical checks, and prepares targeted outreach packages — built from the ground up with honest data practices at its core.</p>
+      <p class="project-links">
+        <a class="project-link" href="https://github.com/psalmiiee/sam-lead-intelligence" target="_blank" rel="noopener">View source on GitHub</a>
+      </p>
       <table class="features-table">
         <tr>
           <th>Feature</th>
@@ -914,9 +976,13 @@
     </div>
 
     <!-- PROJECT 2: WEATHER PREDICTION SYSTEM (ACADEMIC RESEARCH) -->
-    <section class="reveal">
+    <section id="weather-research" class="reveal">
       <h2>Weather Prediction System — Final-Year Research Project</h2>
       <p class="solution"><strong>Academic Research Project</strong> — Final-year undergraduate research focused on developing a weather prediction system using <strong>Particle Swarm Optimization (PSO)</strong> for feature selection and <strong>Backpropagation Neural Networks (BPNN)</strong> for weather forecasting. The work investigates the synergy between metaheuristic optimization and neural network modeling for meteorological prediction.</p>
+      <p class="project-links">
+        <a class="project-link" href="https://weather-forecasting-oeywwfdjuftzlsvdu2ioem.streamlit.app/" target="_blank" rel="noopener noreferrer">Open Weather Forecast Demo 1</a>
+        <a class="project-link" href="https://weather-forecast-dkvzlkaikqdijvvdzfy4ee.streamlit.app/" target="_blank" rel="noopener noreferrer">Open Weather Forecast Demo 2</a>
+      </p>
       <table class="features-table">
         <tr>
           <th>Research Area</th>
@@ -1029,12 +1095,12 @@
       </div>
     </section>
 
-    <footer class="footer">
+    <footer id="contact" class="footer">
       <p>Samuel Ajayi — Software Developer</p>
       <p style="margin-top: 0.5rem;">Full-Stack • ML Engineering • Data-Driven Products</p>
       <div class="footer-links">
         <a href="https://github.com/psalmiiee" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://linkedin.com/in/samuel-ajayi" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://linkedin.com/in/samuel-ajayi-sa" target="_blank" rel="noopener">LinkedIn</a>
         <a href="mailto:oluwathoby123@gmail.com">Email</a>
       </div>
     </footer>
