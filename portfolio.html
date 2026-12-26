@@ -10,6 +10,11 @@
     href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
+  <script>
+    if ('IntersectionObserver' in window) {
+      document.documentElement.classList.add('js');
+    }
+  </script>
   <style>
     :root {
       --bg-primary: #ffffff;
@@ -156,9 +161,6 @@
       margin-bottom: 2rem;
       box-shadow: var(--shadow-sm);
       border: 1px solid var(--border);
-      animation: fadeInUp 0.5s ease forwards;
-      opacity: 0;
-      transform: translateY(20px);
     }
 
     section.visible {
@@ -429,7 +431,7 @@
     /* Screenshot Gallery */
     .screenshot-gallery {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
       gap: 1.5rem;
       margin-top: 1.75rem;
     }
@@ -440,12 +442,19 @@
       overflow: hidden;
       border: 1px solid var(--border);
       transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
-      animation: fadeInUp 0.5s ease forwards;
+    }
+
+    .screenshot.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .js .screenshot {
       opacity: 0;
       transform: translateY(20px);
     }
 
-    .screenshot.visible {
+    .js .screenshot.visible {
       opacity: 1;
       transform: translateY(0);
     }
@@ -558,9 +567,12 @@
 
     /* Scroll reveal */
     .reveal {
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .js .reveal {
       opacity: 0;
       transform: translateY(30px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
     }
 
     .reveal.active {
@@ -1023,7 +1035,7 @@
       <div class="footer-links">
         <a href="https://github.com/psalmiiee" target="_blank" rel="noopener">GitHub</a>
         <a href="https://linkedin.com/in/samuel-ajayi" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="mailto:samuel.ajayi@example.com">Email</a>
+        <a href="mailto:oluwathoby123@gmail.com">Email</a>
       </div>
     </footer>
   </div>
